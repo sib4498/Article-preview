@@ -11,6 +11,9 @@
   --control-active-bg: #6e8098;
   --focus-ring: #48556a;
 
+  --shadow-card: 0 1.5rem 2.25rem -1.25rem rgba(72, 85, 106, 0.22);
+  --shadow-popover: 0 0.75rem 1.75rem rgba(72, 85, 106, 0.3);
+
   --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --card-max: 45.625rem;
   --radius-card: 0.625rem;
@@ -57,7 +60,7 @@ ul {
   background-color: var(--bg-surface);
   border-radius: var(--radius-card);
   overflow: hidden;
-  box-shadow: 0 1.5rem 2.25rem -1.25rem rgba(72, 85, 106, 0.22);
+  box-shadow: var(--shadow-card);
 }
 
 .preview-card__media img {
@@ -82,7 +85,7 @@ ul {
 }
 
 .preview-card__excerpt {
-  font-size: 0.85rem;
+  font-size: clamp(0.825rem, 1vw, 0.9rem);
   color: var(--ink-secondary);
 }
 
@@ -114,7 +117,7 @@ ul {
 }
 
 .author__name {
-  font-size: 0.85rem;
+  font-size: clamp(0.825rem, 1vw, 0.9rem);
   font-weight: 700;
 }
 
@@ -124,7 +127,7 @@ ul {
 }
 
 .share-control {
-  position: relative;
+  position: static;
 }
 
 .share-btn {
@@ -150,19 +153,18 @@ ul {
 }
 
 .share-popover {
-  position: fixed;
-  inset-inline: clamp(1rem, 4vw, 2rem);
-  inset-block-end: clamp(1rem, 4vw, 2rem);
+  position: absolute;
+  inset-inline: calc(-1 * clamp(1.5rem, 4vw, 2.5rem));
+  inset-block: calc(-1 * clamp(1rem, 2.5vw, 1.35rem));
   z-index: 2;
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  padding-block: 1rem;
-  padding-inline: 1.5rem;
-  border-radius: var(--radius-popover);
+  padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 0;
   background-color: var(--bg-popover);
   color: var(--ink-muted);
-  box-shadow: 0 0.75rem 1.75rem rgba(72, 85, 106, 0.3);
+  box-shadow: var(--shadow-popover);
 }
 
 .share-popover__label {
@@ -182,17 +184,6 @@ ul {
   place-items: center;
 }
 
-/* Mobile share strip covers footer while active */
-.preview-card.is-sharing .preview-card__footer::after {
-  content: "";
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: 4.5rem;
-  background-color: var(--bg-popover);
-  z-index: 1;
-}
-
 @media (min-width: 48rem) {
   .preview-card {
     grid-template-columns: 17.8125rem minmax(0, 1fr);
@@ -210,19 +201,18 @@ ul {
     block-size: 100%;
   }
 
-  .preview-card.is-sharing .preview-card__footer::after {
-    display: none;
+  .share-control {
+    position: relative;
   }
 
   .share-popover {
-    position: absolute;
     inset-inline: auto;
     inset-inline-end: -4.25rem;
-    inset-block-end: calc(100% + 1.25rem);
-    inset-block-start: auto;
+    inset-block: auto calc(100% + 1.25rem);
     inline-size: max-content;
     padding-block: 0.9rem;
     padding-inline: 2rem;
+    border-radius: var(--radius-popover);
   }
 
   .share-popover::after {
