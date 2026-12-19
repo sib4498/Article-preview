@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Mentor | Article preview component</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <article class="preview-card">
+      <div class="preview-card__media">
+        <img
+          src="./images/drawers.jpg"
+          alt="Green chest of drawers with dried flowers and framed artwork"
+        >
+      </div>
+
+      <div class="preview-card__body">
+        <h1 class="preview-card__title">
+          Shift the overall look and feel by adding these wonderful touches to furniture in your home
+        </h1>
+        <p class="preview-card__excerpt">
+          Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and
+          uninviting. I’ve got some simple tips to help you make any room feel complete.
+        </p>
+
+        <footer class="preview-card__footer">
+          <div class="author">
+            <img
+              class="author__avatar"
+              src="./images/avatar-michelle.jpg"
+              alt="Michelle Appleton"
+            >
+            <div class="author__meta">
+              <span class="author__name">Michelle Appleton</span>
+              <time class="author__date" datetime="2020-06-28">28 Jun 2020</time>
+            </div>
+          </div>
+
+          <div class="share-control">
+            <button
+              class="share-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="share-popover"
+              aria-label="Share article"
+            >
+              <img src="./images/icon-share.svg" alt="" aria-hidden="true">
+            </button>
+
+            <div id="share-popover" class="share-popover" role="region" aria-label="Share options" hidden>
+              <span class="share-popover__label">Share</span>
+              <ul class="share-popover__links">
+                <li>
+                  <a href="#share-facebook" aria-label="Share on Facebook">
+                    <img src="./images/icon-facebook.svg" alt="" aria-hidden="true">
+                  </a>
+                </li>
+                <li>
+                  <a href="#share-twitter" aria-label="Share on Twitter">
+                    <img src="./images/icon-twitter.svg" alt="" aria-hidden="true">
+                  </a>
+                </li>
+                <li>
+                  <a href="#share-pinterest" aria-label="Share on Pinterest">
+                    <img src="./images/icon-pinterest.svg" alt="" aria-hidden="true">
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
